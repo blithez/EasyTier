@@ -48,11 +48,11 @@ RUN apt-get update \
     libclang-dev \
     libprotobuf-dev \
     gcc \
-    gcc-arm-linux-gnueabihf \
+    gcc-aarch64-linux-gnu \
     rustup \
     && rm -rf /var/lib/apt/lists
 
-RUN rustup default 1.95 && rustup target add armv7-unknown-linux-gnueabihf
+RUN rustup default 1.95 && rustup target add aarch64-unknown-linux-gnu
 
 RUN userdel -r ubuntu && groupdel ubuntu || true
 
